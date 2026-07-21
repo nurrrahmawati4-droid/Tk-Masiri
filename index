@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TK Negeri 2 Masiri - Batauga, Buton Selatan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0284c7',
+                            yellow: '#f59e0b',
+                            green: '#10b981',
+                            pink: '#ec4899',
+                            purple: '#8b5cf6',
+                            sky: '#e0f2fe'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fredoka', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .font-display {
+            font-family: 'Fredoka', cursive;
+        }
+        .bg-pattern {
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#38bdf8 0.75px, transparent 0.75px), radial-gradient(#38bdf8 0.75px, #f0f9ff 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-amber-300 selection:text-amber-900">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-sky-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & School Name -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-emerald-400 p-0.5 shadow-md group-hover:rotate-6 transition-transform">
+                        <div class="w-full h-full bg-white rounded-[14px] flex items-center justify-center">
+                            <i class="fa-solid fa-shapes text-2xl text-sky-600"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block font-display text-xl sm:text-2xl font-bold text-sky-900 leading-none">TK NEGERI 2 MASIRI</span>
+                        <span class="text-xs text-slate-500 font-medium">Batauga, Kabupaten Buton Selatan</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#beranda" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-sky-600 hover:bg-sky-50 transition-colors">Beranda</a>
+                    <a href="#profil" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-sky-600 hover:bg-sky-50 transition-colors">Profil & Visi Misi</a>
+                    <a href="#galeri" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-sky-600 hover:bg-sky-50 transition-colors">Galeri Foto</a>
+                    <a href="#ekstrakurikuler" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-sky-600 hover:bg-sky-50 transition-colors">Ekstrakurikuler</a>
+                    <a href="#guru" class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-sky-600 hover:bg-sky-50 transition-colors">Guru & Staf</a>
+                    <a href="#permainan" class="px-3 py-2 rounded-xl text-sm font-semibold text-amber-700 bg-amber-100 hover:bg-amber-200 transition-colors flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-gamepad text-amber-600"></i> Area Bermain
+                    </a>
+                    <a href="#kontak" class="ml-2 px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-sky-600 hover:bg-sky-700 shadow-md shadow-sky-200 transition-all hover:scale-105">
+                        Hubungi Kami
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-xl text-slate-600 hover:bg-sky-50 focus:outline-none" aria-label="Buka Menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-sky-100 px-4 pt-2 pb-6 space-y-2">
+            <a href="#beranda" class="mobile-link block px-3 py-2 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50">Beranda</a>
+            <a href="#profil" class="mobile-link block px-3 py-2 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50">Profil & Visi Misi</a>
+            <a href="#galeri" class="mobile-link block px-3 py-2 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50">Galeri Foto</a>
+            <a href="#ekstrakurikuler" class="mobile-link block px-3 py-2 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50">Ekstrakurikuler</a>
+            <a href="#guru" class="mobile-link block px-3 py-2 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50">Guru & Staf</a>
+            <a href="#permainan" class="mobile-link block px-3 py-2 rounded-xl text-base font-bold text-amber-700 bg-amber-100">
+                <i class="fa-solid fa-gamepad mr-2"></i> Area Bermain Edukasi
+            </a>
+            <a href="#kontak" class="mobile-link block px-3 py-2.5 rounded-xl text-center font-bold text-white bg-sky-600 mt-2">
+                Hubungi Kami
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative bg-pattern py-12 md:py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Left Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-xs sm:text-sm font-bold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>AKREDITASI A • NPSN: 69797934</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+                        Selamat Datang di <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600">
+                            TK NEGERI 2 MASIRI
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        "Ayo Belajar! Masa Depan Yang Baik Dimulai Dari Sekolah Ini". Kami menyediakan lingkungan belajar yang aman, inklusif, dan menyenangkan berbasis bermain bagi putra-putri Anda.
+                    </p>
+
+                    <!-- School Badges -->
+                    <div class="flex flex-wrap gap-3 justify-center lg:justify-start pt-2">
+                        <div class="flex items-center gap-2 px-4 py-2 bg-white rounded-2xl shadow-sm border border-slate-100 text-slate-700 text-sm font-semibold">
+                            <i class="fa-solid fa-location-dot text-rose-500"></i>
+                            <span>Lingkungan Kolowu Morikana</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 bg-white rounded-2xl shadow-sm border border-slate-100 text-slate-700 text-sm font-semibold">
+                            <i class="fa-solid fa-graduation-cap text-sky-500"></i>
+                            <span>Kurikulum Merdeka PAUD</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 bg-white rounded-2xl shadow-sm border border-slate-100 text-slate-700 text-sm font-semibold">
+                            <i class="fa-solid fa-phone text-emerald-500"></i>
+                            <span>0822-5913-3573</span>
+                        </div>
+                    </div>
+
+                    <!-- Call to Actions -->
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-4">
+                        <a href="https://wa.me/6282259133573?text=Halo%20TK%20Negeri%202%20Masiri,%20saya%20ingin%20bertanya%20mengenai%20pendaftaran%20siswa%20baru." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-lg shadow-emerald-200 transition-all hover:scale-105">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Hubungi via WhatsApp</span>
+                        </a>
+                        <a href="#permainan" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold shadow-lg shadow-amber-200 transition-all hover:scale-105">
+                            <i class="fa-solid fa-gamepad text-lg"></i>
+                            <span>Coba Game Sekolah</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Feature Image -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Decorative background card -->
+                        <div class="absolute -inset-2 bg-gradient-to-r from-amber-400 via-sky-400 to-emerald-400 rounded-3xl blur-lg opacity-40"></div>
+                        
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+                            <img src="sekolah tk masiri.jpeg" alt="Gedung Depan TK Negeri 2 Masiri" class="w-full h-80 sm:h-96 object-cover transform hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0284c7/ffffff?text=TK+Negeri+2+Masiri';">
+                            <div class="p-4 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent absolute bottom-0 left-0 right-0 text-white">
+                                <span class="bg-sky-500/90 text-white text-xs font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider">Halaman Depan</span>
+                                <p class="font-display text-lg font-bold mt-1">TK NEGERI 2 MASIRI</p>
+                                <p class="text-xs text-slate-200">Kelurahan Masiri, Kec. Batauga, Buton Selatan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile & Visi Misi Section (Pure Text - No Image as requested) -->
+    <section id="profil" class="py-16 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-sky-600 text-sm font-extrabold tracking-widest uppercase bg-sky-100 px-3 py-1 rounded-full">Landasan Pendidikan</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">Visi, Misi & Tujuan Sekolah</h2>
+                <p class="text-slate-600 mt-2">Komitmen TK Negeri 2 Masiri dalam membentuk generasi yang berkarakter, kreatif, dan cinta belajar.</p>
+            </div>
+
+            <!-- Grid Layout for Visi, Misi, and Tujuan -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- VISI Card -->
+                <div class="lg:col-span-12 bg-gradient-to-r from-sky-600 to-indigo-700 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-full text-white text-sm font-bold mb-4">
+                            <i class="fa-solid fa-eye"></i> VISI TK NEGERI 2 MASIRI
+                        </div>
+                        <blockquote class="font-display text-2xl sm:text-3xl font-semibold leading-relaxed">
+                            "Terwujudnya Murid Yang Berkarakter, Kreatif, Dan Cinta Belajar Melalui Pengalaman Bermain Yang Bermakna Dan Mendalam."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- MISI Card (Pure Text List) -->
+                <div class="lg:col-span-6 bg-amber-50/70 border border-amber-200/80 rounded-3xl p-6 sm:p-8 shadow-sm h-full">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-xl shadow-md">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold text-slate-900">MISI SEKOLAH</h3>
+                            <p class="text-xs text-amber-800 font-medium">Langkah Strategis TK Negeri 2 Masiri</p>
+                        </div>
+                    </div>
+                    <ol class="space-y-4">
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-200 text-amber-900 font-bold flex items-center justify-center text-sm">1</span>
+                            <span class="text-sm sm:text-base leading-relaxed">Menyediakan lingkungan belajar yang aman, inklusif, dan menyenangkan yang mendorong anak untuk bereksplorasi secara aktif melalui bermain.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-200 text-amber-900 font-bold flex items-center justify-center text-sm">2</span>
+                            <span class="text-sm sm:text-base leading-relaxed">Mengembangkan kurikulum berbasis bermain (play-based learning) yang dirancang untuk menumbuhkan karakter positif, kreativitas, dan rasa ingin tahu pada anak usia dini.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-200 text-amber-900 font-bold flex items-center justify-center text-sm">3</span>
+                            <span class="text-sm sm:text-base leading-relaxed">Melatih dan memberdayakan pendidik anak usia dini agar memiliki kompetensi dalam menciptakan pengalaman bermain yang bermakna, reflektif, dan mendukung perkembangan holistik anak.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-200 text-amber-900 font-bold flex items-center justify-center text-sm">4</span>
+                            <span class="text-sm sm:text-base leading-relaxed">Menanamkan nilai-nilai kehidupan dan keterampilan sosial sejak dini melalui interaksi, kegiatan kolaboratif, dan pengalaman nyata dalam bermain.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-amber-200 text-amber-900 font-bold flex items-center justify-center text-sm">5</span>
+                            <span class="text-sm sm:text-base leading-relaxed">Mendorong keterlibatan aktif orang tua dan komunitas dalam proses tumbuh kembang anak untuk menciptakan sinergi yang mendalam antara rumah dan lingkungan belajar.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- TUJUAN Card (Pure Text List) -->
+                <div class="lg:col-span-6 bg-emerald-50/70 border border-emerald-200/80 rounded-3xl p-6 sm:p-8 shadow-sm h-full">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xl shadow-md">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold text-slate-900">TUJUAN SEKOLAH</h3>
+                            <p class="text-xs text-emerald-800 font-medium">Capaian Utama Pembelajaran</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-200 text-emerald-900 font-bold flex items-center justify-center text-xs">A</span>
+                            <span class="text-sm sm:text-base leading-relaxed">Menghasilkan lulusan TK yang memiliki karakter kuat, kreatif, dan cinta belajar.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-200 text-emerald-900 font-bold flex items-center justify-center text-xs">B</span>
+                            <span class="text-sm sm:text-base leading-relaxed">Menjadi satuan PAUD yang unggul dalam menerapkan pendekatan pembelajaran mendalam dan berbasis bermain.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-200 text-emerald-900 font-bold flex items-center justify-center text-xs">C</span>
+                            <span class="text-sm sm:text-base leading-relaxed">Mewujudkan lingkungan belajar yang berkelanjutan dan mendukung pertumbuhan seluruh aspek perkembangan anak.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-200 text-emerald-900 font-bold flex items-center justify-center text-xs">D</span>
+                            <span class="text-sm sm:text-base leading-relaxed">Mengukuhkan kerja sama sekolah, keluarga, dan masyarakat dalam membentuk fondasi pendidikan karakter anak.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <span class="flex-shrink-0 w-7 h-7 rounded-full bg-emerald-200 text-emerald-900 font-bold flex items-center justify-center text-xs">E</span>
+                            <span class="text-sm sm:text-base leading-relaxed">Meningkatkan mutu manajemen dan tata kelola satuan pendidikan yang profesional dan partisipatif.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section (Displaying the provided photos) -->
+    <section id="galeri" class="py-16 bg-slate-50 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-emerald-600 text-sm font-extrabold tracking-widest uppercase bg-emerald-100 px-3 py-1 rounded-full">Dokumentasi Visual</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">Galeri & Sarana Sekolah</h2>
+                <p class="text-slate-600 mt-2">Suasana lingkungan belajar dan arena bermain terbuka di TK Negeri 2 Masiri.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Photo Card 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-100 card-hover group">
+                    <div class="relative overflow-hidden h-72 sm:h-80">
+                        <img src="sekolah tk masiri.jpeg" alt="Gedung Utama TK Negeri 2 Masiri" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0284c7/ffffff?text=Gedung+TK+Negeri+2+Masiri';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-sky-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
+                            <i class="fa-solid fa-school mr-1"></i> Gedung & Pagar Utama
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-slate-900">Gedung Utama & Mural Edukasi</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                            Gedung sekolah dengan mural warna-warni bernuansa belajar, bertuliskan slogan motivasi <em>"Ayo Belajar! Masa Depan Yang Baik Dimulai Dari Sekolah Ini"</em>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Photo Card 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg border border-slate-100 card-hover group">
+                    <div class="relative overflow-hidden h-72 sm:h-80">
+                        <img src="foto sekolah tk .jpg" alt="Taman Bermain Anak TK Negeri 2 Masiri" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/800x600/10b981/ffffff?text=Taman+Bermain+TK+Masiri';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
+                            <i class="fa-solid fa-child-rebounding mr-1"></i> Arena Bermain Outdoor
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-slate-900">Taman Bermain & Sarana Motorik</h3>
+                        <p class="text-slate-600 text-sm mt-2 leading-relaxed">
+                            Fasilitas bermain luar ruangan yang aman dan lengkap, meliputi perosotan, ayunan, panjatan besi warna-warni, serta lukisan dinding Profil Pelajar Pancasila.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Extracurricular Activities Section -->
+    <section id="ekstrakurikuler" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-purple-600 text-sm font-extrabold tracking-widest uppercase bg-purple-100 px-3 py-1 rounded-full">Pengembangan Bakat</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">Kegiatan Ekstrakurikuler</h2>
+                <p class="text-slate-600 mt-2">Program pengembangan potensi motorik, seni, sosial, dan kearifan lokal anak sejak dini.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Extra 1: Cooking Class -->
+                <div class="bg-gradient-to-br from-rose-50 to-orange-50 border border-rose-100 rounded-3xl p-6 card-hover">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500 text-white flex items-center justify-center font-bold text-2xl mb-4 shadow-md shadow-rose-200">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Cooking Class Sehat</h3>
+                    <p class="text-xs font-semibold text-rose-600 mt-1 uppercase tracking-wider">Nutrisi & Keterampilan</p>
+                    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                        Pengenalan makanan bergizi dan edukasi olahan daun kelor & sayuran lokal untuk melatih kemandirian dan pola makan sehat anak.
+                    </p>
+                </div>
+
+                <!-- Extra 2: Seni Tari & Budaya Buton -->
+                <div class="bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-100 rounded-3xl p-6 card-hover">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center font-bold text-2xl mb-4 shadow-md shadow-amber-200">
+                        <i class="fa-solid fa-masks-theater"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Tari & Seni Budaya</h3>
+                    <p class="text-xs font-semibold text-amber-700 mt-1 uppercase tracking-wider">Kearifan Lokal Buton</p>
+                    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                        Latihan gerak dan seni tari tradisional Buton Selatan untuk menumbuhkan rasa cinta budaya dan melatih motorik kasar murid.
+                    </p>
+                </div>
+
+                <!-- Extra 3: Melukis & Mewarnai -->
+                <div class="bg-gradient-to-br from-sky-50 to-blue-50 border border-sky-100 rounded-3xl p-6 card-hover">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-500 text-white flex items-center justify-center font-bold text-2xl mb-4 shadow-md shadow-sky-200">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Mewarnai & Kriya Seni</h3>
+                    <p class="text-xs font-semibold text-sky-600 mt-1 uppercase tracking-wider">Kreativitas & Imajinasi</p>
+                    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                        Mengasah ekspresi visual, koordinasi mata dan tangan, serta pengenalan kombinasi warna melalui berbagai media seni Rupa.
+                    </p>
+                </div>
+
+                <!-- Extra 4: Pramuka Pra-Siaga & Olahraga -->
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 rounded-3xl p-6 card-hover">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold text-2xl mb-4 shadow-md shadow-emerald-200">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Pramuka Pra-Siaga</h3>
+                    <p class="text-xs font-semibold text-emerald-700 mt-1 uppercase tracking-wider">Karakter & Kerjasama</p>
+                    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                        Permainan ketangkasan luar ruangan, kedisiplinan ringan, dan pembentukan karakter gotong royong anak usia dini.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers & Staff Section (Authentic Official Names) -->
+    <section id="guru" class="py-16 bg-sky-50/50 border-t border-sky-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-sky-600 text-sm font-extrabold tracking-widest uppercase bg-sky-100 px-3 py-1 rounded-full">Tenaga Pendidik</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">Kepala Sekolah & Pendidik</h2>
+                <p class="text-slate-600 mt-2">Para pendidik berdedikasi tinggi yang siap membimbing tumbuh kembang buah hati Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 justify-center">
+                
+                <!-- Kepala Sekolah Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 text-center relative card-hover md:col-span-1">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-sky-500 to-indigo-500 p-1 mb-4 shadow-lg">
+                        <div class="w-full h-full bg-slate-100 rounded-full flex items-center justify-center text-slate-600 text-3xl overflow-hidden">
+                            <i class="fa-solid fa-user-tie text-sky-700"></i>
+                        </div>
+                    </div>
+                    <span class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full inline-block mb-2">Kepala Sekolah</span>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Wa Nasti, S.Pd.I</h3>
+                    <p class="text-slate-500 text-xs mt-1">NIP. 197110282005022001</p>
+                    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                        Memimpin TK Negeri 2 Masiri dengan penuh kasih sayang, komitmen mutu pembelajaran, serta pembentukan karakter anak yang unggul.
+                    </p>
+                </div>
+
+                <!-- Operator & Guru Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 text-center relative card-hover">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-emerald-400 to-teal-500 p-1 mb-4 shadow-lg">
+                        <div class="w-full h-full bg-slate-100 rounded-full flex items-center justify-center text-slate-600 text-3xl overflow-hidden">
+                            <i class="fa-solid fa-user-graduate text-emerald-700"></i>
+                        </div>
+                    </div>
+                    <span class="bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full inline-block mb-2">Operator & Tenaga Pendidik</span>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Firmala, S.Pd.</h3>
+                    <p class="text-slate-500 text-xs mt-1">Operator Dapodik & Guru Kelas</p>
+                    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                        Mengelola administrasi sistem pendidikan sekolah serta aktif mendampingi proses pembelajaran murid sehari-hari.
+                    </p>
+                </div>
+
+                <!-- Tim Guru PAUD Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 text-center relative card-hover">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-purple-400 to-pink-500 p-1 mb-4 shadow-lg">
+                        <div class="w-full h-full bg-slate-100 rounded-full flex items-center justify-center text-slate-600 text-3xl overflow-hidden">
+                            <i class="fa-solid fa-people-roof text-purple-700"></i>
+                        </div>
+                    </div>
+                    <span class="bg-purple-100 text-purple-900 text-xs font-bold px-3 py-1 rounded-full inline-block mb-2">Tim Guru PAUD & Pendamping</span>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Dewan Guru TK 2 Masiri</h3>
+                    <p class="text-slate-500 text-xs mt-1">Guru Kelas Kelompok A & B</p>
+                    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+                        Tim pendidik kualifikasi S1 PAUD yang sabar, berpengalaman, dan berdedikasi melayani anak usia dini dengan kasih sayang.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive School Game / Playground Page (Halaman Permainan Sekolah) -->
+    <section id="permainan" class="py-16 bg-amber-500/10 relative border-y border-amber-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-amber-700 text-sm font-extrabold tracking-widest uppercase bg-amber-200 px-3 py-1 rounded-full">
+                    <i class="fa-solid fa-gamepad mr-1"></i> Area Edukasi Interaktif
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">Taman Bermain Edukasi TK Masiri</h2>
+                <p class="text-slate-700 mt-2">Ayo bermain sambil belajar warna, angka, dan ketangkasan langsung di website!</p>
+            </div>
+
+            <!-- Game Container Card -->
+            <div class="bg-white rounded-3xl shadow-xl border-4 border-amber-300 overflow-hidden max-w-4xl mx-auto">
+                <!-- Game Header Tabs & Controls -->
+                <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-4 sm:p-6 text-white flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        <button id="tab-game1" onclick="switchGame(1)" class="game-tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-md">
+                            <i class="fa-solid fa-star text-amber-500 mr-1"></i> Tangkap Bintang
+                        </button>
+                        <button id="tab-game2" onclick="switchGame(2)" class="game-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/20 hover:bg-white/30 text-white transition-colors">
+                            <i class="fa-solid fa-palette text-sky-300 mr-1"></i> Tebak Warna
+                        </button>
+                    </div>
+
+                    <!-- Score Board -->
+                    <div class="flex items-center gap-4 bg-slate-900/40 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20">
+                        <span class="text-xs uppercase font-bold text-amber-200">Skor Kamu:</span>
+                        <span id="game-score" class="font-display text-2xl font-black text-amber-300">0</span>
+                    </div>
+                </div>
+
+                <!-- GAME 1: Tangkap Bintang Ceria (Canvas Game) -->
+                <div id="game-view-1" class="p-4 sm:p-6 text-center">
+                    <p class="text-sm font-semibold text-slate-600 mb-3">
+                        Geser atau Klik keranjang untuk menangkap Bintang & Kelor Masiri yang jatuh!
+                    </p>
+                    
+                    <div class="relative w-full max-w-lg mx-auto aspect-[4/3] bg-gradient-to-b from-sky-200 via-sky-100 to-emerald-100 rounded-2xl overflow-hidden border-2 border-sky-300 shadow-inner">
+                        <canvas id="starGameCanvas" class="w-full h-full cursor-pointer"></canvas>
+                        
+                        <!-- Overlay Start/Restart -->
+                        <div id="game-start-overlay" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-white text-center">
+                            <i class="fa-solid fa-bounce fa-star text-5xl text-amber-400 mb-3"></i>
+                            <h3 class="font-display text-2xl font-bold">Tangkap Bintang Ceria</h3>
+                            <p class="text-xs text-slate-200 mt-1 max-w-xs">Latih koordinasi mata dan tangan anak sambil bersenang-senang!</p>
+                            <button onclick="startGame1()" class="mt-4 px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-extrabold shadow-lg transform hover:scale-105 transition-all">
+                                <i class="fa-solid fa-play mr-2"></i> Mulai Bermain
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 flex justify-center gap-3">
+                        <button onclick="resetGame1()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi Game
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GAME 2: Tebak Warna & Bentuk -->
+                <div id="game-view-2" class="p-6 sm:p-8 text-center hidden">
+                    <p class="text-sm font-semibold text-slate-600 mb-4">
+                        Mana warna atau bentuk yang sesuai dengan pertanyaan?
+                    </p>
+
+                    <div id="quiz-question-box" class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-6 max-w-md mx-auto mb-6">
+                        <span class="text-xs font-bold uppercase text-sky-600 tracking-wider">Pertanyaan:</span>
+                        <h4 id="quiz-question-text" class="font-display text-2xl font-bold text-slate-900 mt-1">Tekan tombol untuk mulai!</h4>
+                    </div>
+
+                    <!-- Quiz Options Grid -->
+                    <div id="quiz-options-container" class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Message Feedback -->
+                    <div id="quiz-feedback" class="mt-4 text-sm font-bold h-6"></div>
+
+                    <div class="mt-6">
+                        <button onclick="startQuizGame()" class="px-6 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md">
+                            <i class="fa-solid fa-arrows-rotate mr-1"></i> Soal Baru
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Location Section -->
+    <section id="kontak" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Details -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-rose-600 text-sm font-extrabold tracking-widest uppercase bg-rose-100 px-3 py-1 rounded-full">Informasi Sekolah</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-3">Hubungi Kami</h2>
+                        <p class="text-slate-600 mt-2">Segera hubungi TK Negeri 2 Masiri untuk informasi pendaftaran murid baru atau konsultasi pendidikan anak.</p>
+                    </div>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Address -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-12 h-12 rounded-xl bg-rose-500 text-white flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Alamat Lengkap</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">
+                                    Lingkungan Kolowu Morikana, Kelurahan Masiri, Kecamatan Batauga, Kabupaten Buton Selatan, Sulawesi Tenggara (Kode Pos 93752).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Phone / WhatsApp -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Telepon / WhatsApp</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">0822-5913-3573</p>
+                                <a href="https://wa.me/6282259133573" target="_blank" class="text-xs font-bold text-emerald-600 hover:underline inline-block mt-1">
+                                    Kirim Pesan WhatsApp &rarr;
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Operational Details -->
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-12 h-12 rounded-xl bg-sky-500 text-white flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-900">Waktu Penyelenggaraan</h4>
+                                <p class="text-sm text-slate-600 mt-0.5">Senin - Sabtu (Pagi Hari / Kurikulum Merdeka)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Quick Message Form -->
+                <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <h3 class="font-display text-2xl font-bold text-slate-900 mb-2">Kirim Pesan atau Pertanyaan</h3>
+                    <p class="text-xs text-slate-500 mb-6">Formulir ini akan diteruskan ke Kontak Resmi TK Negeri 2 Masiri.</p>
+
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Orang Tua</label>
+                                <input type="text" id="parent-name" required placeholder="Contoh: Ibu Rahma" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nomor HP / WA</label>
+                                <input type="tel" id="parent-phone" required placeholder="0812xxxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Calon Murid & Usia</label>
+                            <input type="text" id="child-info" placeholder="Contoh: Andi (4 Tahun)" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Pesan / Pertanyaan</label>
+                            <textarea id="parent-message" rows="4" required placeholder="Tuliskan pertanyaan mengenai pendaftaran atau informasi sekolah..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md transition-all">
+                            <i class="fa-paper-plane fa-solid mr-2"></i> Kirim Pesan via WhatsApp
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center text-white font-bold">
+                            <i class="fa-solid fa-shapes"></i>
+                        </div>
+                        <span class="font-display text-xl font-bold text-white">TK NEGERI 2 MASIRI</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Satuan Pendidikan Anak Usia Dini Pembina Berakreditasi A di Kecamatan Batauga, Kabupaten Buton Selatan.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Identitas Sekolah</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-400">
+                        <li><strong class="text-slate-300">NPSN:</strong> 69797934</li>
+                        <li><strong class="text-slate-300">Akreditasi:</strong> A (Unggul)</li>
+                        <li><strong class="text-slate-300">Kepala Sekolah:</strong> Wa Nasti, S.Pd.I</li>
+                        <li><strong class="text-slate-300">Operator:</strong> Firmala, S.Pd.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-sm uppercase tracking-wider mb-3">Lokasi Administrasi</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Lingk. Kolowu Morikana, Kel. Masiri, Kec. Batauga, Kab. Buton Selatan, Sulawesi Tenggara.
+                    </p>
+                    <p class="text-xs text-amber-400 font-semibold mt-2">
+                        <i class="fa-solid fa-phone mr-1"></i> Kontak: 082259133573
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p>&copy; 2026 TK Negeri 2 Masiri. Semua Hak Dilindungi.</p>
+                <p>Masa Depan Yang Baik Dimulai Dari Sekolah Ini ✨</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript Code -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('parent-name').value;
+            const phone = document.getElementById('parent-phone').value;
+            const child = document.getElementById('child-info').value;
+            const message = document.getElementById('parent-message').value;
+
+            const text = `Halo TK Negeri 2 Masiri,%0ANama Orang Tua: ${encodeURIComponent(name)}%0ANo. HP: ${encodeURIComponent(phone)}%0AData Anak: ${encodeURIComponent(child)}%0APesan: ${encodeURIComponent(message)}`;
+            
+            window.open(`https://wa.me/6282259133573?text=${text}`, '_blank');
+        }
+
+        let currentScore = 0;
+
+        function updateScore(points) {
+            currentScore += points;
+            document.getElementById('game-score').textContent = currentScore;
+        }
+
+        function switchGame(gameNum) {
+            document.getElementById('game-view-1').classList.add('hidden');
+            document.getElementById('game-view-2').classList.add('hidden');
+            
+            document.getElementById('tab-game1').className = "game-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/20 text-white hover:bg-white/30 transition-colors";
+            document.getElementById('tab-game2').className = "game-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/20 text-white hover:bg-white/30 transition-colors";
+
+            if(gameNum === 1) {
+                document.getElementById('game-view-1').classList.remove('hidden');
+                document.getElementById('tab-game1').className = "game-tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-md";
+            } else {
+                document.getElementById('game-view-2').classList.remove('hidden');
+                document.getElementById('tab-game2').className = "game-tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-900 shadow-md";
+                startQuizGame();
+            }
+        }
+
+        // --- GAME 1: Tangkap Bintang Ceria ---
+        const canvas = document.getElementById('starGameCanvas');
+        const ctx = canvas.getContext('2d');
+        let game1Running = false;
+        let basketX = 150;
+        let basketWidth = 70;
+        let stars = [];
+        let animationFrameId;
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            basketX = (canvas.width - basketWidth) / 2;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function startGame1() {
+            document.getElementById('game-start-overlay').classList.add('hidden');
+            game1Running = true;
+            stars = [];
+            basketX = (canvas.width - basketWidth) / 2;
+            requestAnimationFrame(game1Loop);
+        }
+
+        function resetGame1() {
+            game1Running = false;
+            cancelAnimationFrame(animationFrameId);
+            document.getElementById('game-start-overlay').classList.remove('hidden');
+        }
+
+        // Mouse/Touch Control for Basket
+        function moveBasket(clientX) {
+            const rect = canvas.getBoundingClientRect();
+            const x = clientX - rect.left;
+            basketX = Math.max(0, Math.min(canvas.width - basketWidth, x - basketWidth / 2));
+        }
+
+        canvas.addEventListener('mousemove', (e) => moveBasket(e.clientX));
+        canvas.addEventListener('touchmove', (e) => {
+            if(e.touches.length > 0) moveBasket(e.touches[0].clientX);
+        });
+
+        function game1Loop() {
+            if (!game1Running) return;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Spawn new stars
+            if (Math.random() < 0.035) {
+                stars.push({
+                    x: Math.random() * (canvas.width - 25),
+                    y: -20,
+                    speed: 2 + Math.random() * 3,
+                    color: Math.random() > 0.3 ? '#f59e0b' : '#10b981'
+                });
+            }
+
+            // Draw Basket
+            ctx.fillStyle = '#0284c7';
+            ctx.beginPath();
+            ctx.roundRect(basketX, canvas.height - 25, basketWidth, 20, 8);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 10px sans-serif';
+            ctx.fillText('TK MASIRI', basketX + 10, canvas.height - 11);
+
+            // Update & Draw Stars
+            for (let i = stars.length - 1; i >= 0; i--) {
+                const s = stars[i];
+                s.y += s.speed;
+
+                // Draw Star / Item
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, 10, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Catch Collision
+                if (s.y >= canvas.height - 30 && s.x >= basketX - 5 && s.x <= basketX + basketWidth + 5) {
+                    updateScore(10);
+                    stars.splice(i, 1);
+                    continue;
+                }
+
+                // Remove out of bounds
+                if (s.y > canvas.height + 20) {
+                    stars.splice(i, 1);
+                }
+            }
+
+            animationFrameId = requestAnimationFrame(game1Loop);
+        }
+
+        // --- GAME 2: Tebak Warna ---
+        const colorsList = [
+            { name: 'Merah', hex: '#ef4444' },
+            { name: 'Kuning', hex: '#f59e0b' },
+            { name: 'Hijau', hex: '#10b981' },
+            { name: 'Biru', hex: '#0284c7' },
+            { name: 'Ungu', hex: '#8b5cf6' },
+            { name: 'Merah Muda', hex: '#ec4899' }
+        ];
+
+        let currentTargetColor = null;
+
+        function startQuizGame() {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.textContent = '';
+            
+            // Pick random target
+            const randomIndex = Math.floor(Math.random() * colorsList.length);
+            currentTargetColor = colorsList[randomIndex];
+
+            document.getElementById('quiz-question-text').textContent = `Mana yang berwarna ${currentTargetColor.name.toUpperCase()}?`;
+
+            // Shuffle 4 options
+            let options = [currentTargetColor];
+            while(options.length < 4) {
+                const rand = colorsList[Math.floor(Math.random() * colorsList.length)];
+                if(!options.includes(rand)) options.push(rand);
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            // Render options
+            const container = document.getElementById('quiz-options-container');
+            container.innerHTML = '';
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full h-24 rounded-2xl shadow-md border-4 border-white hover:scale-105 transition-transform flex items-center justify-center";
+                btn.style.backgroundColor = opt.hex;
+                btn.onclick = () => checkQuizAnswer(opt);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(selected) {
+            const feedback = document.getElementById('quiz-feedback');
+            if (selected.name === currentTargetColor.name) {
+                feedback.className = "mt-4 text-sm font-bold text-emerald-600";
+                feedback.textContent = "🎉 Yaaay, Benar Sekali! (+10 Poin)";
+                updateScore(10);
+                setTimeout(startQuizGame, 1200);
+            } else {
+                feedback.className = "mt-4 text-sm font-bold text-rose-600";
+                feedback.textContent = "❌ Coba tebak sekali lagi ya!";
+            }
+        }
+    </script>
+</body>
+</html>
